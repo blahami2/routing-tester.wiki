@@ -63,5 +63,20 @@ private List<String> toList( PreprocessingInput options, TestResult result ) {
 ### Example
 
 ```java
-
+// Initialize the table
+TableBuilder<Double> builder = new DoubleListTableBuilder<>();
+builder.setHeader( 0, "Cell size" ); // set x label
+builder.setHeader( 1, "#cut edges" ); // set y dataset #1 label
+int rowCounter = 0;
+for ( int cellSize = 100; cellSize < 10000; cellSize *= 2 ) {
+    PreprocessingInput options = DEFAULT_OPTIONS.withCellSize( cellSize );
+    TestRunner runner = new TestRunner( graph, options );
+    TestResult result = runner.runForResult();
+    builder.setCell( rowCounter, 0, cellSize ); // set x cellSize
+    builder.setCell( rowCounter, 1, result.getNumberOfCutEdges() ); // set number of cut edges for the given cell size
+    rowCounter++; 
+}
+// Create plot
+GralPlot plot = new GralPlot( builder.build(), Function.identity() ); // create new instance with the table and a mapper from Double to Double (see TableBuilder declaration)
+plot.export( new File( "graph.png" ) ); // export image into graph.png
 ```
