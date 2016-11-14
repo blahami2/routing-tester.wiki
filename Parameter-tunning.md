@@ -1,6 +1,6 @@
 See [testing](https://github.com/blahami2/routing-sara/wiki/Testing)
 
-# Code
+# Example code
 
 ```java
 // Load graph
@@ -24,4 +24,44 @@ for ( int cellSize = 100; cellSize < 10000; cellSize *= 2 ) {
 Table<String> table = tableBuilder.build();
 TableExporter exporter = new CsvTableExporter( CsvTableExporter.Delimiter.SEMICOLON ); // create appropriate table exporter
 exporter.export( new File( "testing_result.csv" ), table, str -> str ); // export the table
+```
+
+## toList helper method
+
+```java
+    private List<String> toList( PreprocessingInput options, TestResult result ) {
+        List<String> list = new ArrayList<>();
+        list.add( Arrays.toString( options.getCellSizes() ) );
+        list.add( Double.toString( options.getCellRatio() ) );
+        list.add( Double.toString( options.getCoreRatio() ) );
+        list.add( Double.toString( options.getLowIntervalProbability() ) );
+        list.add( Double.toString( options.getLowIntervalLimit() ) );
+        list.add( Integer.toString( options.getNumberOfAssemblyRuns() ) );
+        list.add( Integer.toString( result.getNumberOfCells() ) );
+        list.add( Integer.toString( result.getMinimalCellSize() ) );
+        list.add( Integer.toString( result.getMaximalCellSize() ) );
+        list.add( Integer.toString( result.getMedianCellSize() ) );
+        list.add( Integer.toString( (int) result.getAverageCellSize() ) );
+        list.add( Integer.toString( result.getNumberOfCutEdges() ) );
+        list.add( Long.toString( result.getFilteringTime().getValue( TimeUnits.MILLISECONDS ) ) );
+        list.add( Long.toString( result.getAssemblyTime().getValue( TimeUnits.MILLISECONDS ) ) );
+        return list;
+    }
+```
+
+# More export options
+
+## Table
+
+- Table exporting can be seen in the example above
+
+## Plot
+
+- In addition to table, each parameter can be exported as a plot
+- In order to do that, create a table, provide it to the plot and export, as shown on the code snippet below
+
+### Example
+
+```java
+
 ```
