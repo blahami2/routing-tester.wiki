@@ -72,8 +72,8 @@ for ( int cellSize = 100; cellSize < 10000; cellSize *= 2 ) {
     PreprocessingInput options = DEFAULT_OPTIONS.withCellSize( cellSize );
     TestRunner runner = new TestRunner( graph, options );
     TestResult result = runner.runForResult();
-    builder.setCell( rowCounter, 0, cellSize ); // set x cellSize
-    builder.setCell( rowCounter, 1, result.getNumberOfCutEdges() ); // set number of cut edges for the given cell size
+    builder.setCell( rowCounter, 0, (double) cellSize ); // set x cellSize
+    builder.setCell( rowCounter, 1, (double) result.getNumberOfCutEdges() ); // set number of cut edges for the given cell size
     rowCounter++; 
 }
 // Create plot
