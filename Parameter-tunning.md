@@ -67,6 +67,7 @@ private List<String> toList( PreprocessingInput options, TestResult result ) {
 TableBuilder<Double> builder = new DoubleListTableBuilder<>();
 builder.setHeader( 0, "Cell size" ); // set x label
 builder.setHeader( 1, "#cut edges" ); // set y dataset #1 label
+// builder.setHeader( 2, "time[ms]" ); // set y dataset #2 label
 int rowCounter = 0;
 for ( int cellSize = 100; cellSize < 10000; cellSize *= 2 ) {
     PreprocessingInput options = DEFAULT_OPTIONS.withCellSize( cellSize );
@@ -74,6 +75,7 @@ for ( int cellSize = 100; cellSize < 10000; cellSize *= 2 ) {
     TestResult result = runner.runForResult();
     builder.setCell( rowCounter, 0, (double) cellSize ); // set x cellSize
     builder.setCell( rowCounter, 1, (double) result.getNumberOfCutEdges() ); // set number of cut edges for the given cell size
+    // builder.setCell( rowCounter, 2, (double) processingTime ); // set processing time or anything else as a dataset #2
     rowCounter++; 
 }
 // Create plot
