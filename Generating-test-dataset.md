@@ -26,4 +26,4 @@ controller.run();
 - For each pair a distance is calculated
 - Pairs are then sorted based on the distance
 - Random pairs are picked and inserted into several distance buckets
-- Guess maximum so that there is a real chance of finding a random pair out of all the possible pairs, which has the distance in range (0.9*max, 1*max)
+- Guess maximum so that there is a real chance of finding a random pair out of all the possible pairs, which has the distance in range (0.9 x max, 1 x max)
