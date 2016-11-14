@@ -29,24 +29,24 @@ exporter.export( new File( "testing_result.csv" ), table, str -> str ); // expor
 ## toList helper method
 
 ```java
-    private List<String> toList( PreprocessingInput options, TestResult result ) {
-        List<String> list = new ArrayList<>();
-        list.add( Arrays.toString( options.getCellSizes() ) );
-        list.add( Double.toString( options.getCellRatio() ) );
-        list.add( Double.toString( options.getCoreRatio() ) );
-        list.add( Double.toString( options.getLowIntervalProbability() ) );
-        list.add( Double.toString( options.getLowIntervalLimit() ) );
-        list.add( Integer.toString( options.getNumberOfAssemblyRuns() ) );
-        list.add( Integer.toString( result.getNumberOfCells() ) );
-        list.add( Integer.toString( result.getMinimalCellSize() ) );
-        list.add( Integer.toString( result.getMaximalCellSize() ) );
-        list.add( Integer.toString( result.getMedianCellSize() ) );
-        list.add( Integer.toString( (int) result.getAverageCellSize() ) );
-        list.add( Integer.toString( result.getNumberOfCutEdges() ) );
-        list.add( Long.toString( result.getFilteringTime().getValue( TimeUnits.MILLISECONDS ) ) );
-        list.add( Long.toString( result.getAssemblyTime().getValue( TimeUnits.MILLISECONDS ) ) );
-        return list;
-    }
+private List<String> toList( PreprocessingInput options, TestResult result ) {
+    List<String> list = new ArrayList<>();
+    list.add( Arrays.toString( options.getCellSizes() ) );
+    list.add( Double.toString( options.getCellRatio() ) );
+    list.add( Double.toString( options.getCoreRatio() ) );
+    list.add( Double.toString( options.getLowIntervalProbability() ) );
+    list.add( Double.toString( options.getLowIntervalLimit() ) );
+    list.add( Integer.toString( options.getNumberOfAssemblyRuns() ) );
+    list.add( Integer.toString( result.getNumberOfCells() ) );
+    list.add( Integer.toString( result.getMinimalCellSize() ) );
+    list.add( Integer.toString( result.getMaximalCellSize() ) );
+    list.add( Integer.toString( result.getMedianCellSize() ) );
+    list.add( Integer.toString( (int) result.getAverageCellSize() ) );
+    list.add( Integer.toString( result.getNumberOfCutEdges() ) );
+    list.add( Long.toString( result.getFilteringTime().getValue( TimeUnits.MILLISECONDS ) ) );
+    list.add( Long.toString( result.getAssemblyTime().getValue( TimeUnits.MILLISECONDS ) ) );
+    return list;
+}
 ```
 
 # More export options
