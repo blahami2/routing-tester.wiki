@@ -1,5 +1,5 @@
 # Dataset
-- Generate dataset
+- Generate dataset (see [dataset](https://github.com/blahami2/routing-tester/wiki/Generating-test-dataset))
 - Load dataset
 ```java
 InputDAO inputDAO = new FileInputDAO();
@@ -20,7 +20,7 @@ spatialite_path=C:/Path/To/ModSpatialiteSqliteExtension/mod_spatialite.dll
 ```
 
 # Run
-- Select runners or implement your own (see runners)
+- Select runners or implement your own (see [runners](https://github.com/blahami2/routing-tester/wiki/Comparing-algorithms#runner))
 - Call controller
 ```java
 ComparatorController controller = new ComparatorController( loadProperties(), input, new ObjectBasedSaraRunner(), new ObjectBasedDijkstraRunner() );
