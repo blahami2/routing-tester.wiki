@@ -1,4 +1,7 @@
 See [testing](https://github.com/blahami2/routing-sara/wiki/Testing)
+# Diagram
+
+![Parameter tuning diagram](https://github.com/blahami2/routing-tester/blob/images/images/Parameters/Parameter%20tuning.png)
 
 # Example code
 
